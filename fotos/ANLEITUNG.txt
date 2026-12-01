@@ -1,0 +1,32 @@
+FOTOS AUSTAUSCHEN ODER HINZUFÜGEN
+=================================
+
+Alle Bilder der Seite stehen in diesem Ordner (fotos/), die Reihenfolge und
+die Bildunterschriften in der Datei fotos.json. Am Code (index.html) musst du
+nichts ändern.
+
+NEUES BILD HINZUFÜGEN
+1. Bild verkleinern: längste Seite ca. 2200 px, JPG, am besten unter 1 MB.
+   Dateiname ohne Leerzeichen und Umlaute, z. B. looping-nacht.jpg
+2. GitHub: Repository n3xt-website -> Ordner fotos -> "Add file" -> "Upload files",
+   Bild hineinziehen, unten "Commit changes".
+3. Datei fotos.json öffnen, Stift-Symbol (Edit) und eine Zeile ergänzen:
+     { "datei": "looping-nacht.jpg", "titel": "Mein Titel" },
+   (Komma am Ende nicht vergessen, beim allerletzten Eintrag kein Komma.)
+   "Commit changes". Nach ca. 1 Minute ist es live.
+
+BILD AUF DIE STARTSEITE
+In fotos.json hinter den Titel ergänzen:  , "start": true
+Auf der Startseite erscheinen bis zu 6 Bilder mit "start": true.
+Der Portfolio-Bereich zeigt immer alle Bilder.
+
+BILD TAUSCHEN
+Neue Datei mit demselben Dateinamen hochladen (ersetzt das alte Bild),
+oder in fotos.json den Dateinamen ändern.
+
+BILD ENTFERNEN
+Zeile in fotos.json löschen (die Bilddatei kann im Ordner bleiben oder
+über das Papierkorb-Symbol gelöscht werden).
+
+REIHENFOLGE
+Die Reihenfolge in fotos.json ist die Reihenfolge auf der Seite.
