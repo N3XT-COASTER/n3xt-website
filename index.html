@@ -47,6 +47,11 @@ body.print .btn{color:#fff}
 .gallery .item img{transition:transform .4s}
 .gallery .item:hover img{transform:scale(1.04)}
 .gallery.big{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.gallery.masonry{display:block;column-width:260px;column-gap:.75rem}
+.gallery.masonry.big{column-width:320px}
+.gallery.masonry .item{aspect-ratio:auto;width:100%;margin:0 0 .75rem;break-inside:avoid}
+.gallery.masonry .item img{height:auto}
+.gallery.masonry .ph{margin-bottom:.75rem;break-inside:avoid}
 .lb{position:fixed;inset:0;z-index:20;background:rgba(5,6,9,.95);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.5rem;padding:1rem}
 .lb figure{display:grid;gap:.6rem;justify-items:center;min-width:0}
 .lb img{max-width:100%;max-height:82vh;object-fit:contain}
@@ -156,7 +161,7 @@ footer a{margin-right:1rem}
 
   <div class="block" id="galerie"><div class="wrap">
     <h2>Galerie</h2>
-    <div class="gallery" id="home-gallery"></div>
+    <div class="gallery masonry" id="home-gallery"></div>
     <p style="margin-top:1.2rem"><a href="#portfolio" id="to-pf">Alle Bilder im Portfolio ansehen</a></p>
   </div></div>
 
@@ -184,7 +189,7 @@ footer a{margin-right:1rem}
 
   <div id="c-portfolio" hidden><div class="wrap" style="padding-top:3rem;padding-bottom:3rem">
     <h2>Portfolio</h2>
-    <div class="gallery big" id="pf-grid"></div>
+    <div class="gallery big masonry" id="pf-grid"></div>
   </div></div>
 
   <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Bildansicht">
@@ -319,9 +324,10 @@ footer a{margin-right:1rem}
   run();
 })();
 (function(){
-  /* ===== PORTFOLIO: hier deine Bilder eintragen =====
-     src = Pfad zum Bild (z. B. "bilder/looping.jpg"), titel = Bildunterschrift.
-     Einträge mit leerem src zeigen nur einen Platzhalter. */
+  /* ===== PORTFOLIO =====
+     Die Bilder stehen NICHT hier, sondern in der Datei fotos/fotos.json
+     (Bilddateien liegen im Ordner fotos/). Anleitung: fotos/ANLEITUNG.txt
+     Die Liste unten ist nur der Platzhalter, falls fotos.json fehlt. */
   var PORTFOLIO=[
     {src:"",titel:"Beispielbild 1"},
     {src:"",titel:"Beispielbild 2"},
@@ -346,11 +352,23 @@ footer a{margin-right:1rem}
     var b=document.createElement("button");b.type="button";b.className="item";
     b.setAttribute("aria-label",(item.titel||"Bild")+" vergrößern");
     var im=document.createElement("img");im.src=item.src;im.alt=item.alt||item.titel||"";im.loading="lazy";
+    im.addEventListener("error",function(){b.remove()});
     b.appendChild(im);b.addEventListener("click",function(){lbOpen(list,i,b)});return b;
   }
   function fill(el,list){el.textContent="";list.forEach(function(it,i){el.appendChild(tile(it,list,i))})}
-  if(home)fill(home,PORTFOLIO.slice(0,5));
-  if(grid)fill(grid,PORTFOLIO);
+  function render(){
+    var st=PORTFOLIO.filter(function(x){return x.start});
+    if(home)fill(home,(st.length?st:PORTFOLIO).slice(0,6));
+    if(grid)fill(grid,PORTFOLIO);
+  }
+  render();
+  fetch("fotos/fotos.json?v="+Date.now(),{cache:"no-cache"}).then(function(r){return r.ok?r.json():Promise.reject()}).then(function(d){
+    var list=(Array.isArray(d)?d:d.fotos||[]).map(function(e){
+      if(typeof e==="string")e={datei:e};
+      return e&&e.datei?{src:"fotos/"+e.datei,titel:e.titel||"",alt:e.alt||"",start:!!e.start}:null;
+    }).filter(Boolean);
+    if(list.length){PORTFOLIO=list;render()}
+  }).catch(function(){});
   document.getElementById("lb-x").addEventListener("click",lbClose);
   document.getElementById("lb-p").addEventListener("click",function(){lbMove(-1)});
   document.getElementById("lb-nx").addEventListener("click",function(){lbMove(1)});
