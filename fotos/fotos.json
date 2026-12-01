@@ -2,59 +2,85 @@
   {
     "datei": "ziegelblitz-eingang.jpg",
     "titel": "Ziegelblitz",
-    "start": true
+    "start": true,
+    "w": 2200,
+    "h": 1466
   },
   {
     "datei": "looping-orange.jpg",
     "titel": "",
-    "start": true
+    "start": true,
+    "w": 1760,
+    "h": 2200
   },
   {
     "datei": "parque-warner.jpg",
     "titel": "Parque Warner",
-    "start": true
+    "start": true,
+    "w": 2200,
+    "h": 1466
   },
   {
     "datei": "voltron.jpg",
     "titel": "Voltron",
-    "start": true
+    "start": true,
+    "w": 1458,
+    "h": 2200
   },
   {
     "datei": "indoor-neon.jpg",
     "titel": "",
-    "start": true
+    "start": true,
+    "w": 2200,
+    "h": 1238
   },
   {
     "datei": "big-thunder.jpg",
     "titel": "Big Thunder",
-    "start": true
+    "start": true,
+    "w": 2200,
+    "h": 1466
   },
   {
     "datei": "ziegelblitz-looping.jpg",
-    "titel": "Ziegelblitz"
+    "titel": "Ziegelblitz",
+    "w": 2200,
+    "h": 1466
   },
   {
     "datei": "ziegelblitz-himmel.jpg",
-    "titel": "Ziegelblitz"
+    "titel": "Ziegelblitz",
+    "w": 2200,
+    "h": 1466
   },
   {
     "datei": "ziegelblitz-sw.jpg",
-    "titel": "Ziegelblitz"
+    "titel": "Ziegelblitz",
+    "w": 1466,
+    "h": 2200
   },
   {
     "datei": "blau-orange-looping.jpg",
-    "titel": ""
+    "titel": "",
+    "w": 1650,
+    "h": 2200
   },
   {
     "datei": "blauer-wagen.jpg",
-    "titel": ""
+    "titel": "",
+    "w": 1760,
+    "h": 2200
   },
   {
     "datei": "gruene-bahn-gruppe.jpg",
-    "titel": ""
+    "titel": "",
+    "w": 1466,
+    "h": 2200
   },
   {
     "datei": "gruene-bahn-familie.jpg",
-    "titel": ""
+    "titel": "",
+    "w": 1466,
+    "h": 2200
   }
 ]

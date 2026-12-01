@@ -47,11 +47,9 @@ body.print .btn{color:#fff}
 .gallery .item img{transition:transform .4s}
 .gallery .item:hover img{transform:scale(1.04)}
 .gallery.big{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
-.gallery.masonry{display:block;column-width:260px;column-gap:.75rem}
-.gallery.masonry.big{column-width:320px}
-.gallery.masonry .item{aspect-ratio:auto;width:100%;margin:0 0 .75rem;break-inside:avoid}
-.gallery.masonry .item img{height:auto}
-.gallery.masonry .ph{margin-bottom:.75rem;break-inside:avoid}
+.gallery.just{display:flex;flex-wrap:wrap;gap:12px}
+.gallery.just .item,.gallery.just .ph{flex:none;aspect-ratio:auto;width:240px;height:160px;margin:0}
+.gallery.just .item img{width:100%;height:100%;object-fit:cover}
 .lb{position:fixed;inset:0;z-index:20;background:rgba(5,6,9,.95);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.5rem;padding:1rem}
 .lb figure{display:grid;gap:.6rem;justify-items:center;min-width:0}
 .lb img{max-width:100%;max-height:82vh;object-fit:contain}
@@ -161,7 +159,7 @@ footer a{margin-right:1rem}
 
   <div class="block" id="galerie"><div class="wrap">
     <h2>Galerie</h2>
-    <div class="gallery masonry" id="home-gallery"></div>
+    <div class="gallery just" id="home-gallery"></div>
     <p style="margin-top:1.2rem"><a href="#portfolio" id="to-pf">Alle Bilder im Portfolio ansehen</a></p>
   </div></div>
 
@@ -189,7 +187,7 @@ footer a{margin-right:1rem}
 
   <div id="c-portfolio" hidden><div class="wrap" style="padding-top:3rem;padding-bottom:3rem">
     <h2>Portfolio</h2>
-    <div class="gallery big masonry" id="pf-grid"></div>
+    <div class="gallery just" id="pf-grid"></div>
   </div></div>
 
   <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Bildansicht">
@@ -347,15 +345,50 @@ footer a{margin-right:1rem}
   }
   function lbClose(){lb.hidden=true;document.body.style.overflow="";if(opener)opener.focus()}
   function lbMove(d){if(!cur.length)return;idx=(idx+d+cur.length)%cur.length;lbShow()}
-  function tile(item,list,i){
-    if(!item.src){var d=document.createElement("div");d.className="ph";d.textContent=item.titel||"Bild";return d}
+  function tile(item,list,i,el){
+    var node;
+    if(!item.src){node=document.createElement("div");node.className="ph";node.textContent=item.titel||"Bild";node._r=1.5;return node}
     var b=document.createElement("button");b.type="button";b.className="item";
     b.setAttribute("aria-label",(item.titel||"Bild")+" vergrößern");
+    b._r=item.r||1.5;
     var im=document.createElement("img");im.src=item.src;im.alt=item.alt||item.titel||"";im.loading="lazy";
-    im.addEventListener("error",function(){b.remove()});
+    im.addEventListener("error",function(){b.remove();justify(el)});
+    if(!item.r)im.addEventListener("load",function(){if(im.naturalWidth){b._r=im.naturalWidth/im.naturalHeight;justify(el)}});
     b.appendChild(im);b.addEventListener("click",function(){lbOpen(list,i,b)});return b;
   }
-  function fill(el,list){el.textContent="";list.forEach(function(it,i){el.appendChild(tile(it,list,i))})}
+  /* Bündiges Layout: Bilder werden zeilenweise so skaliert, dass jede Zeile
+     genau die Breite füllt (Hoch- und Querformate gemischt, kaum Lücken). */
+  function justify(el){
+    if(!el)return;
+    var W=el.clientWidth;if(!W)return;
+    var items=[].slice.call(el.children),N=items.length;if(!N)return;
+    var gap=12,H=W<560?170:W<900?210:250;
+    /* Optimale Zeilenumbrüche (wie Blocksatz): minimiert die Abweichung der
+       Zeilenhöhen von der Wunschhöhe H, dadurch kaum Lücken und keine einsamen Bilder. */
+    var best=[0],from=[0],i,j,k;
+    function rowH(a,z){var sum=0;for(var q=a;q<z;q++)sum+=items[q]._r;return (W-gap*(z-a-1))/sum}
+    for(j=1;j<=N;j++){
+      best[j]=Infinity;
+      for(i=Math.max(0,j-10);i<j;i++){
+        var h=rowH(i,j),c=Math.pow(Math.log(h/H),2);
+        if(h<H*.5)c+=5;
+        if(best[i]+c<best[j]){best[j]=best[i]+c;from[j]=i}
+      }
+    }
+    var cuts=[];for(k=N;k>0;k=from[k])cuts.unshift([from[k],k]);
+    cuts.forEach(function(c,ri){
+      var h=rowH(c[0],c[1]);
+      if(ri===cuts.length-1&&h>H*1.2)h=H*1.2;
+      for(var q=c[0];q<c[1];q++){items[q].style.width=Math.floor(items[q]._r*h)+"px";items[q].style.height=Math.round(h)+"px"}
+    });
+  }
+  function fill(el,list){
+    el.textContent="";
+    list.forEach(function(it,i){el.appendChild(tile(it,list,i,el))});
+    justify(el);
+    if(window.ResizeObserver){if(el._ro)el._ro.disconnect();el._ro=new ResizeObserver(function(){justify(el)});el._ro.observe(el)}
+    else window.addEventListener("resize",function(){justify(el)});
+  }
   function render(){
     var st=PORTFOLIO.filter(function(x){return x.start});
     if(home)fill(home,(st.length?st:PORTFOLIO).slice(0,6));
@@ -365,7 +398,7 @@ footer a{margin-right:1rem}
   fetch("fotos/fotos.json?v="+Date.now(),{cache:"no-cache"}).then(function(r){return r.ok?r.json():Promise.reject()}).then(function(d){
     var list=(Array.isArray(d)?d:d.fotos||[]).map(function(e){
       if(typeof e==="string")e={datei:e};
-      return e&&e.datei?{src:"fotos/"+e.datei,titel:e.titel||"",alt:e.alt||"",start:!!e.start}:null;
+      return e&&e.datei?{src:"fotos/"+e.datei,titel:e.titel||"",alt:e.alt||"",start:!!e.start,r:(e.w&&e.h)?e.w/e.h:0}:null;
     }).filter(Boolean);
     if(list.length){PORTFOLIO=list;render()}
   }).catch(function(){});

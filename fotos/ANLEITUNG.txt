@@ -14,6 +14,9 @@ NEUES BILD HINZUFÜGEN
      { "datei": "looping-nacht.jpg", "titel": "Mein Titel" },
    (Komma am Ende nicht vergessen, beim allerletzten Eintrag kein Komma.)
    "Commit changes". Nach ca. 1 Minute ist es live.
+   Optional, aber ruhiger beim Laden: Breite und Höhe in Pixel ergänzen:
+     { "datei": "looping-nacht.jpg", "titel": "Mein Titel", "w": 2200, "h": 1466 },
+   (Ohne w/h funktioniert es auch, die Seite liest die Größe dann selbst aus.)
 
 BILD AUF DIE STARTSEITE
 In fotos.json hinter den Titel ergänzen:  , "start": true
@@ -28,5 +31,7 @@ BILD ENTFERNEN
 Zeile in fotos.json löschen (die Bilddatei kann im Ordner bleiben oder
 über das Papierkorb-Symbol gelöscht werden).
 
-REIHENFOLGE
-Die Reihenfolge in fotos.json ist die Reihenfolge auf der Seite.
+REIHENFOLGE UND LAYOUT
+Die Reihenfolge in fotos.json ist die Reihenfolge auf der Seite. Die Seite ordnet
+Hoch- und Querformate automatisch zu bündigen Zeilen an (kaum Lücken, auch am
+Handy). Du musst nichts nach Format sortieren.
