@@ -30,11 +30,17 @@ section.view.on{display:block}
 .hero p{max-width:34rem;margin-top:1.2rem;color:var(--mute)}
 .btn{display:inline-block;margin-top:1.6rem;background:var(--acc);color:#06121a;font-weight:600;padding:.8rem 1.4rem;border-radius:6px;text-decoration:none;border:0;font-size:1rem;cursor:pointer;font-family:inherit}
 body.print .btn{color:#fff}
-.track{display:block;width:100%;height:auto;margin-top:2rem}
-.track path{stroke:var(--acc);fill:none;stroke-width:3;stroke-dasharray:1800;stroke-dashoffset:1800;animation:draw 2.4s ease-out forwards}
-.track .ties{stroke:var(--acc);stroke-width:2}
+.track{display:block;width:100%;height:auto;margin-top:2rem;overflow:visible}
+.track path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.track .rail{stroke:var(--acc);stroke-width:2.4;stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:draw 2.6s cubic-bezier(.45,0,.2,1) forwards}
+.track .spine{stroke:var(--acc);stroke-width:1.2;opacity:0;animation:fadeA 1.4s ease 1.2s forwards}
+.track .tie{stroke:var(--acc);stroke-width:.8;opacity:0;animation:fadeA 1.4s ease 1.5s forwards}
+.track .sup{stroke:var(--mute);stroke-width:1.5;opacity:0;animation:fadeB 1.6s ease .4s forwards}
+.track .gnd{stroke:var(--line);stroke-width:1}
 @keyframes draw{to{stroke-dashoffset:0}}
-@media(prefers-reduced-motion:reduce){.track path{animation:none;stroke-dashoffset:0}}
+@keyframes fadeA{to{opacity:.55}}
+@keyframes fadeB{to{opacity:.38}}
+@media(prefers-reduced-motion:reduce){.track .rail{animation:none;stroke-dashoffset:0}.track .spine,.track .tie{animation:none;opacity:.55}.track .sup{animation:none;opacity:.38}}
 [hidden]{display:none!important}
 .sub{border-bottom:1px solid var(--line)}
 .sub .wrap{display:flex;gap:1.6rem}
@@ -145,13 +151,17 @@ footer a{margin-right:1rem}
       <h1>N3XT<br>COASTER</h1>
       <p>Ich fange die größten Momente des Adrenalins ein: den Spaß in den Augen, die Freude am Erleben und die Lust, einen Park zu entdecken. Fotografie für Freizeitparks und Achterbahnen.</p>
       <a class="btn" href="#anfrage-foto">Shooting anfragen</a>
-      <svg class="track" viewBox="0 0 1000 180" aria-hidden="true" preserveAspectRatio="none">
-        <g class="ties" id="ties"></g>
-        <path id="rail" d="M0 150 C 80 150, 130 120, 200 60 S 300 20, 360 90 S 480 150, 520 120 S 640 30, 680 30 S 780 40, 840 120 S 960 150, 1000 140"/>
+      <svg class="track" viewBox="0 0 1200 182" aria-hidden="true">
+        <path class="gnd" d="M0 176H1200"/>
+        <path class="sup" d="M110.5 161.7V176M136.7 139.8V176M162.7 118V176M188.7 96.2V176M214.8 74.4V176M240.8 52.6V176M267 35.6V176M293 41.3V176M319.1 103.7V176M345.6 157V176M521.5 161.9V176M674.1 161.8V176M700.1 140.4V176M726.3 121.8V176M752.7 119.3V176M779 134.6V176M805 156.3V176M920.1 162V176M946.2 153V176M972.3 157.2V176M107 176h7M133.2 176h7M159.2 176h7M185.2 176h7M211.3 176h7M237.3 176h7M263.5 176h7M289.5 176h7M315.6 176h7M342.1 176h7M518 176h7M670.6 176h7M696.6 176h7M722.8 176h7M749.2 176h7M775.5 176h7M801.5 176h7M916.6 176h7M942.7 176h7M968.8 176h7M3 176V146M64.2 176V146M0 146H70.2"/>
+        <path class="spine" d="M0 174.9C20 174.9 40.1 174.9 60.1 174.9C69.7 174.9 79.4 175.3 88.7 173C92.8 171.9 96.8 170.4 100.6 168.4C118.3 158.8 132.2 143.7 147.6 130.7C162.9 117.9 178.3 105 193.6 92.1C209 79.2 224.3 66.3 239.7 53.5C246.4 47.8 253.1 41.8 261 38C263.7 36.6 266.6 35.6 269.6 35C271.9 34.5 274.2 34.3 276.6 34.5C278.8 34.6 281 34.9 283.1 35.6C285.2 36.3 287.2 37.2 289.1 38.3C291.1 39.6 293 41.2 294.7 43C296.9 45.2 298.8 47.8 300.4 50.6C310.3 68 314.1 88.3 320.3 107.4C324.4 120.1 328.2 133.1 335.3 144.4C338.2 149 341.6 153.3 345.6 157C349.2 160.4 353.2 163.4 357.6 165.8C362.2 168.4 367.2 170.4 372.4 171.8C380.5 174 388.9 174.7 397.3 174.9C417.3 175.3 437.3 175.2 457.3 174.6C473.1 174.1 489.1 172.9 504.3 168.6C511.5 166.5 518.6 163.7 525.2 159.9C530.2 157 534.9 153.6 539.1 149.6C542.6 146.2 545.7 142.4 548.2 138.3C550.5 134.5 552.4 130.5 553.7 126.3C554.9 122.4 555.6 118.4 555.8 114.4C556 110.7 555.7 107 555 103.4C554.3 99.9 553.2 96.5 551.7 93.3C550.2 90.2 548.3 87.3 546.1 84.6C544 82.1 541.5 79.8 538.8 77.8C536.1 75.9 533.2 74.3 530.1 73C527.1 71.9 524 71.1 520.8 70.7C517.6 70.2 514.4 70.2 511.2 70.6C508 71 504.9 71.8 501.9 72.9C498.8 74.1 495.8 75.7 493.1 77.6C490.4 79.5 487.9 81.8 485.8 84.3C483.5 86.9 481.6 89.8 480.1 92.9C478.6 96.1 477.4 99.5 476.7 103C475.9 106.6 475.6 110.3 475.8 114C475.9 117.9 476.6 121.8 477.7 125.5C478.9 129.6 480.6 133.6 482.8 137.2C485.2 141.4 488.3 145.3 491.7 148.7C495.7 152.8 500.2 156.2 505.1 159.2C511.4 162.9 518.2 165.8 525.2 167.9C538.5 172 552.5 173.5 566.4 174.2C586.4 175.3 606.4 174.9 626.4 174.9C634.8 174.9 643.3 174.7 651.4 172.6C656.4 171.4 661.2 169.5 665.6 167.1C683.3 157.6 696.9 142 713 129.9C717.5 126.5 722.3 123.4 727.5 121.3C730.7 119.9 734.1 118.9 737.6 118.4C740.7 118 743.9 117.9 747 118.2C750.4 118.6 753.7 119.4 756.9 120.6C761.4 122.3 765.6 124.6 769.6 127.4C786.2 138.7 799.7 154.4 816.8 165C821.3 167.8 826.2 170.1 831.3 171.7C836.9 173.4 842.8 174.3 848.7 174.7C862.6 175.5 876.7 176.1 890.4 173.4C897.2 172.1 903.8 169.7 910.2 166.8C920.8 161.8 931.2 155.7 942.8 153.5C946.6 152.8 950.4 152.5 954.3 152.8C958.6 153 962.9 154 967 155.3C985.8 161.3 1002.8 173.4 1022.4 174.7C1042.5 176 1062.7 174.9 1082.6 171.8C1102.5 168.7 1122.6 169.4 1142.7 169.4C1161.8 169.4 1180.9 169.4 1200 169.4"/>
+        <path class="tie" d="M0 168.9L0 174.9M8.1 168.9L8.1 174.9M16.3 168.9L16.3 174.9M24.4 168.9L24.4 174.9M32.5 168.9L32.5 174.9M40.7 168.9L40.7 174.9M48.8 168.9L48.8 174.9M56.9 168.9L56.9 174.9M65.1 168.9L65.1 174.9M73.2 168.9L73.3 174.9M81.3 168.3L82.1 174.2M89.2 166.6L91 172.3M96.8 163.6L99.5 168.9M103.7 159.3L107.2 164.2M110.1 154.3L114 158.9M116.4 149.1L120.2 153.7M122.6 143.9L126.4 148.5M128.8 138.6L132.7 143.2M135.1 133.4L138.9 138M141.3 128.2L145.1 132.8M147.5 123L151.4 127.6M153.7 117.7L157.6 122.3M160 112.5L163.8 117.1M166.2 107.3L170.1 111.9M172.4 102L176.3 106.6M178.7 96.8L182.5 101.4M184.9 91.6L188.7 96.2M191.1 86.4L195 91M197.4 81.1L201.2 85.7M203.6 75.9L207.4 80.5M209.8 70.7L213.7 75.3M216 65.5L219.9 70.1M222.3 60.2L226.1 64.8M228.5 55L232.4 59.6M234.7 49.8L238.6 54.4M241 44.6L244.8 49.2M247.3 39.5L250.9 44.3M254.1 34.9L257.1 40.1M261.3 31.3L263.6 36.8M269.1 29L270.2 34.9M277.2 28.5L276.9 34.5M285.2 30L283.3 35.7M292.5 33.4L289.3 38.5M298.8 38.5L294.5 42.7M303.9 44.9L298.9 48.2M307.8 52L302.4 54.5M310.9 59.5L305.3 61.6M313.6 67.2L307.9 69.1M316.1 74.9L310.4 76.8M318.6 82.7L312.9 84.5M321.1 90.4L315.4 92.2M323.6 98.1L317.9 100M326.1 105.9L320.4 107.7M328.6 113.6L322.9 115.4M331.2 121.3L325.6 123.3M334.1 128.9L328.6 131.2M337.6 136.3L332.2 139.1M341.7 143.2L336.8 146.6M346.8 149.6L342.3 153.6M352.6 155.2L348.8 159.9M359.3 159.9L356.2 165.1M366.6 163.5L364.3 169.1M374.3 166.1L372.7 171.9M382.2 167.7L381.3 173.7M390.3 168.6L389.9 174.6M398.4 168.9L398.4 174.9M406.6 168.9L406.6 174.9M414.7 168.9L414.7 174.9M422.8 168.9L422.8 174.9M431 168.9L431 174.9M439.1 168.9L439.2 174.9M447.2 168.8L447.3 174.8M455.4 168.6L455.5 174.6M463.5 168.3L463.8 174.3M471.6 167.8L472.1 173.8M479.7 167.1L480.4 173M487.8 166L488.7 171.9M495.8 164.5L497.1 170.4M503.6 162.5L505.3 168.2M511.3 159.9L513.5 165.5M518.8 156.6L521.5 161.9M525.8 152.5L529.1 157.5M532.3 147.6L536.2 152.2M538.1 141.9L542.6 145.9M542.9 135.4L548 138.6M546.7 128.2L552.2 130.5M549 120.4L554.9 121.6M549.9 112.3L555.9 112.4M549.1 104.3L554.9 103M546.6 96.5L552 94.1M542.4 89.6L547.1 85.9M536.7 83.8L540.5 79.1M529.8 79.5L532.4 74M522.1 77L523.3 71.1M514 76.4L513.7 70.4M506.1 77.8L504.3 72.1M498.7 81.1L495.5 76M492.3 86.1L488 81.9M487.2 92.5L482.1 89.3M483.8 99.8L478.1 97.9M482 107.7L476 107.1M481.9 115.9L475.9 116.4M483.4 123.8L477.7 125.5M486.4 131.4L481.1 134.1M490.7 138.3L485.8 141.9M495.9 144.5L491.7 148.7M502 149.9L498.4 154.6M508.8 154.4L505.8 159.6M516 158.1L513.6 163.6M523.6 161.1L521.6 166.8M531.4 163.4L529.9 169.2M539.3 165.2L538.2 171.1M547.3 166.5L546.5 172.5M555.4 167.4L554.9 173.4M563.5 168.1L563.2 174.1M571.6 168.5L571.4 174.5M579.8 168.7L579.6 174.7M587.9 168.8L587.8 174.8M596 168.9L596 174.9M604.2 168.9L604.2 174.9M612.3 168.9L612.3 174.9M620.4 168.9L620.4 174.9M628.6 168.9L628.6 174.9M636.7 168.7L637 174.7M644.8 167.9L645.7 173.8M652.7 166L654.5 171.8M660.3 163.1L662.9 168.5M667.4 159.1L670.6 164.2M674 154.4L677.7 159.1M680.2 149.2L684.1 153.8M686.5 144L690.3 148.6M692.7 138.8L696.6 143.4M698.9 133.5L702.8 138.1M705.2 128.4L709 133M711.7 123.4L715.2 128.3M718.5 119L721.5 124.2M725.8 115.5L728.1 121M733.6 113L734.9 118.9M741.6 112L741.8 118M749.7 112.5L748.8 118.5M757.6 114.5L755.7 120.2M765.1 117.7L762.3 123M772.1 121.8L768.7 126.8M778.7 126.6L775 131.3M785 131.7L781.1 136.3M791.2 136.9L787.4 141.5M797.4 142.2L793.6 146.8M803.7 147.4L799.8 152M809.9 152.6L806.1 157.3M816.4 157.5L812.9 162.4M823.3 161.8L820.5 167.1M830.7 165.2L828.7 170.8M838.5 167.4L837.3 173.2M846.6 168.5L846.1 174.5M854.7 168.9L854.6 174.9M862.8 168.9L862.8 174.9M871 168.9L871 174.9M879.1 168.7L879.4 174.7M887.2 167.9L888.1 173.8M895.1 166.2L896.8 171.9M902.8 163.5L905.1 169M910.2 160.1L912.8 165.5M917.5 156.6L920.1 162M924.9 153.1L927.3 158.6M932.4 150.1L934.4 155.8M940.3 147.9L941.5 153.8M948.3 146.8L948.7 152.8M956.4 146.9L955.9 152.9M964.4 148.3L963 154.1M972.2 150.7L970.1 156.3M979.7 153.8L977.2 159.3M987.1 157.3L984.4 162.7M994.4 160.9L991.8 166.3M1001.8 164.1L999.7 169.7M1009.6 166.6L1008.1 172.4M1017.5 168.2L1016.8 174.1M1025.6 168.8L1025.4 174.8M1033.8 168.9L1033.8 174.9M1041.9 168.9L1041.9 174.9M1050 168.9L1050.1 174.9M1058.2 168.7L1058.5 174.7M1066.3 168.1L1066.9 174M1074.3 167L1075.2 173M1082.4 165.8L1083.3 171.7M1090.4 164.6L1091.2 170.6M1098.5 163.8L1099 169.8M1106.6 163.4L1106.8 169.4M1114.8 163.4L1114.8 169.4M1122.9 163.4L1122.9 169.4M1131 163.4L1131 169.4M1139.2 163.4L1139.2 169.4M1147.3 163.4L1147.3 169.4M1155.4 163.4L1155.4 169.4M1163.6 163.4L1163.6 169.4M1171.7 163.4L1171.7 169.4M1179.8 163.4L1179.8 169.4M1188 163.4L1188 169.4M1196.1 163.4L1196.1 169.4"/>
+        <path id="rail" class="rail" style="--l:1616" d="M0 168.9C20 168.9 40.1 168.9 60.1 168.9C69.2 168.9 78.4 169.4 87.2 167.2C90.9 166.2 94.4 164.9 97.7 163.1C115.4 153.6 129.2 138.3 144.5 125.5C159.9 112.6 175.2 99.7 190.6 86.8C205.9 73.9 221.3 61.1 236.6 48.2C243.5 42.4 250.3 36.5 258.4 32.6C261.6 31 264.9 29.8 268.4 29.1C271.2 28.6 274 28.3 276.9 28.5C279.6 28.6 282.3 29.1 284.8 29.9C287.4 30.7 289.9 31.8 292.2 33.2C294.7 34.8 297 36.7 299.1 38.8C301.6 41.4 303.7 44.4 305.6 47.6C315.5 65 319.4 85.1 325.6 104.2C329.7 116.8 333.3 129.9 340.4 141.2C343 145.4 346.1 149.3 349.7 152.7C353 155.7 356.6 158.4 360.5 160.6C364.7 163 369.3 164.8 373.9 166C381.6 168.1 389.5 168.7 397.4 168.9C417.4 169.3 437.5 169.2 457.5 168.6C472.8 168.1 488.2 166.9 503 162.7C509.8 160.7 516.4 158.1 522.5 154.6C527.1 151.9 531.4 148.7 535.2 145C538.3 141.9 541 138.5 543.3 134.8C545.3 131.6 546.9 128.1 548 124.5C549 121.1 549.7 117.6 549.8 114.1C550 110.9 549.8 107.7 549.1 104.6C548.5 101.6 547.6 98.7 546.3 95.9C545 93.2 543.4 90.7 541.5 88.5C539.7 86.3 537.6 84.4 535.3 82.7C533 81 530.5 79.7 527.9 78.6C525.4 77.6 522.7 77 520 76.6C517.3 76.3 514.6 76.2 511.9 76.6C509.2 76.9 506.6 77.5 504 78.5C501.4 79.5 498.9 80.9 496.6 82.5C494.3 84.1 492.2 86.1 490.3 88.2C488.4 90.4 486.8 92.9 485.5 95.6C484.2 98.3 483.2 101.3 482.5 104.3C481.9 107.4 481.6 110.6 481.8 113.8C481.9 117.2 482.5 120.6 483.4 123.8C484.5 127.5 486 130.9 487.9 134.2C490.1 138 492.9 141.4 495.9 144.5C499.6 148.2 503.7 151.3 508.2 154C514.1 157.5 520.4 160.2 526.9 162.2C539.8 166.1 553.3 167.6 566.7 168.2C586.7 169.3 606.8 168.9 626.8 168.9C634.6 168.9 642.4 168.7 650 166.8C654.4 165.7 658.7 164 662.8 161.8C680.4 152.3 693.9 136.6 710 124.7C714.8 121.1 719.9 117.9 725.5 115.6C729.2 114.1 733.1 113 737.1 112.4C740.7 111.9 744.4 111.9 748 112.3C751.9 112.7 755.7 113.7 759.3 115.1C764.4 117 769.1 119.7 773.5 122.8C790 134.3 803.4 149.9 820.5 160.2C824.6 162.7 828.9 164.7 833.4 166C838.7 167.7 844.2 168.5 849.7 168.7C863 169.4 876.5 170.1 889.6 167.5C896.1 166.2 902.3 163.8 908.3 161C919.1 156 929.6 150 941.3 147.7C945.6 146.9 950 146.5 954.3 146.8C959 147 963.7 148 968.2 149.4C987.1 155.2 1004.1 167.7 1023.9 168.7C1044 169.8 1064.2 168.5 1084.1 165.5C1103.9 162.5 1124.1 163.4 1144.1 163.4C1162.8 163.4 1181.4 163.4 1200 163.4"/>
         <g id="train" class="train">
-          <g class="car"><rect class="cb" x="-12" y="-11" width="24" height="9" rx="3"/><rect class="cw" x="-6" y="-9" width="12" height="3" rx="1"/><polygon class="cb" points="11,-11 18,-5 11,-2"/></g>
-          <g class="car"><rect class="cb" x="-12" y="-11" width="24" height="9" rx="3"/><rect class="cw" x="-6" y="-9" width="12" height="3" rx="1"/></g>
-          <g class="car"><rect class="cb" x="-12" y="-11" width="24" height="9" rx="3"/><rect class="cw" x="-6" y="-9" width="12" height="3" rx="1"/></g>
+          <g class="car"><path class="cb" d="M-8 -2.5H8.5L10.5 -5.5L8 -8.5H-6.5L-8 -6.5Z"/><rect class="cw" x="-5.5" y="-8" width="9" height="2" rx="1"/></g>
+          <g class="car"><path class="cb" d="M-8 -2.5H8L8 -8.5H-8Z"/><rect class="cw" x="-5.5" y="-8" width="9" height="2" rx="1"/></g>
+          <g class="car"><path class="cb" d="M-8 -2.5H8L8 -8.5H-8Z"/><rect class="cw" x="-5.5" y="-8" width="9" height="2" rx="1"/></g>
+          <g class="car"><path class="cb" d="M-8 -2.5H8L8 -8.5H-8Z"/><rect class="cw" x="-5.5" y="-8" width="9" height="2" rx="1"/></g>
         </g>
       </svg>
     </div>
@@ -269,55 +279,66 @@ footer a{margin-right:1rem}
 
 <script>
 (function(){
-  var rail=document.getElementById("rail"),ties=document.getElementById("ties");
-  if(rail&&ties&&rail.getTotalLength){
-    var len=rail.getTotalLength(),pts=[],i;
-    for(i=0;i<=len;i+=1){pts.push(rail.getPointAtLength(i))}
-    for(var x=30;x<1000;x+=35){
-      var best=pts[0];
-      for(i=1;i<pts.length;i++){if(Math.abs(pts[i].x-x)<Math.abs(best.x-x))best=pts[i]}
-      var l=document.createElementNS("http://www.w3.org/2000/svg","line");
-      l.setAttribute("x1",best.x);l.setAttribute("x2",best.x);
-      l.setAttribute("y1",best.y);l.setAttribute("y2",178);
-      ties.appendChild(l);
-    }
-  }
-})();
-(function(){
+  /* Zugfahrt mit einfacher Physik: Kettenlift mit konstanter Geschwindigkeit,
+     danach Energieerhaltung (schnell im Tal, langsam auf Kuppen und im Looping),
+     etwas Reibung und eine Bremsstrecke am Ende. */
   var rail=document.getElementById("rail"),train=document.getElementById("train");
   if(!rail||!train||!rail.getTotalLength)return;
-  var cars=train.querySelectorAll(".car"),len=rail.getTotalLength(),gap=26;
-  var from=len*0.28,to=len*0.6,timer=null,raf=null;
+  var cars=train.querySelectorAll(".car"),len=rail.getTotalLength(),gap=19;
+  var T={"lift1": 279.3, "brake": 1521.2, "end": 1606.1},G=520,FR=22,VL=80,ACC=60,timer=null,raf=null;
+  var s0=gap*(cars.length-1)+8;
   var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* Fahrprofil vorberechnen: Zeit zu jeder Position */
+  var ss=[],tt=[],crest=T.lift1,cy=1e9,y,s,v,t=0,vb=0;
+  for(s=T.lift1;s<T.lift1+140&&s<len;s+=1){y=rail.getPointAtLength(s).y;if(y<cy){cy=y;crest=s}}
+  var stop=T.end-16;
+  for(s=s0;s<=stop;s+=2){
+    if(s<=crest){v=Math.min(VL,Math.sqrt(64+2*ACC*(s-s0)))}
+    else{
+      y=rail.getPointAtLength(s).y;
+      v=Math.sqrt(Math.max(400,VL*VL+2*G*(y-cy)-2*FR*(s-crest)));
+      if(s>=T.brake){if(!vb)vb=v;v=Math.sqrt(Math.max(36,vb*vb*(1-(s-T.brake)/(stop-T.brake))))}
+    }
+    if(ss.length)t+=2/v;
+    ss.push(s);tt.push(t);
+  }
+  var dur=t;
+  function sAt(time){
+    if(time<=0)return ss[0];if(time>=dur)return ss[ss.length-1];
+    var lo=0,hi=tt.length-1;while(hi-lo>1){var m=(lo+hi)>>1;if(tt[m]<=time)lo=m;else hi=m}
+    return ss[lo]+(ss[hi]-ss[lo])*(time-tt[lo])/(tt[hi]-tt[lo]);
+  }
   function place(s){
     for(var i=0;i<cars.length;i++){
-      var d=Math.max(2,s-i*gap),p=rail.getPointAtLength(d),
-          a=rail.getPointAtLength(d+2),b=rail.getPointAtLength(d-2),
+      var d=Math.max(1,s-i*gap),p=rail.getPointAtLength(d),
+          a=rail.getPointAtLength(Math.min(len,d+1.5)),b=rail.getPointAtLength(Math.max(0,d-1.5)),
           ang=Math.atan2(a.y-b.y,a.x-b.x)*180/Math.PI;
-      cars[i].setAttribute("transform","translate("+p.x+" "+p.y+") rotate("+ang+")");
+      cars[i].setAttribute("transform","translate("+p.x.toFixed(2)+" "+p.y.toFixed(2)+") rotate("+ang.toFixed(2)+")");
     }
   }
-  function stop(){clearTimeout(timer);cancelAnimationFrame(raf)}
+  function stopAnim(){clearTimeout(timer);cancelAnimationFrame(raf)}
   function run(){
-    stop();
+    stopAnim();
     train.style.opacity=0;
-    if(reduce){place(to);train.style.opacity=1;return}
-    place(from);
+    if(reduce){place(crest-20);train.style.opacity=1;return}
+    place(s0);
     timer=setTimeout(function(){
       train.style.opacity=1;
-      var t0=null,dur=3200;
-      function step(t){
-        if(t0===null)t0=t;
-        var k=Math.min(1,(t-t0)/dur),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
-        place(from+(to-from)*e);
-        if(k<1)raf=requestAnimationFrame(step);
-      }
-      raf=requestAnimationFrame(step);
-    },1300);
+      timer=setTimeout(function(){
+        var t0=null;
+        function step(now){
+          if(t0===null)t0=now;
+          var e=(now-t0)/1000;
+          place(sAt(e));
+          if(e<dur)raf=requestAnimationFrame(step);
+        }
+        raf=requestAnimationFrame(step);
+      },700);
+    },1600);
   }
   var tc=document.getElementById("t-coaster"),tp=document.getElementById("t-print");
   if(tc)tc.addEventListener("click",run);
-  if(tp)tp.addEventListener("click",stop);
+  if(tp)tp.addEventListener("click",stopAnim);
   window.runTrain=run;
   run();
 })();
