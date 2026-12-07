@@ -70,36 +70,22 @@ body.print .btn{color:#fff}
 .train{opacity:0;transition:opacity .7s ease}
 .train .cb{fill:var(--fg)}
 .train .cw{fill:var(--acc)}
-.printer{display:block;width:100%;height:auto;margin-top:2rem}
-.printer .gantry{stroke:var(--mute);stroke-width:2}
-.printer .rail{fill:var(--mute)}
-.printer .groove{stroke:var(--bg);stroke-width:1;opacity:.55}
-.printer .holes circle{fill:var(--bg)}
-.printer .cap{fill:var(--mute)}
-.printer .bolt{fill:var(--bg);stroke:var(--mute);stroke-width:1.5}
-.printer .core{fill:var(--fg)}
-.printer .wire{fill:none;stroke:var(--mute);stroke-width:1.6}
-.printer .w2{stroke:var(--acc)}
-.printer .fanring{fill:var(--bg);stroke:var(--fg);stroke-width:1.5}
-.printer .blade{stroke:var(--mute);stroke-width:1.2}
-.printer .hub{fill:var(--fg)}
-.printer .cart{fill:#c2410c}
-.printer .probe{fill:var(--fg)}
-.printer .pin{stroke:var(--fg);stroke-width:2;stroke-linecap:round}
-.printer .bed{fill:var(--fg)}
-.printer .body{fill:var(--fg)}
-.printer .wheel{fill:var(--bg);stroke:var(--mute);stroke-width:1.5}
-.printer .fil{stroke:var(--acc);stroke-width:3}
-.printer .duct{fill:var(--mute)}
-.printer .neck{fill:var(--mute)}
-.printer .heater{fill:#ff7a3d}
-.printer .led{fill:var(--acc)}
-.printer .nozzle{fill:#d9a441}
-.printer .pline{stroke:var(--acc);stroke-width:6;stroke-linecap:round;stroke-dasharray:920;stroke-dashoffset:920;animation:pdraw 2s cubic-bezier(.45,.05,.25,1) .15s forwards}
-.printer .head{transform:translateX(40px);animation:pmove 2s cubic-bezier(.45,.05,.25,1) .15s forwards;will-change:transform}
-@keyframes pdraw{to{stroke-dashoffset:0}}
-@keyframes pmove{from{transform:translateX(40px)}to{transform:translateX(960px)}}
-@media(prefers-reduced-motion:reduce){.printer .pline{animation:none;stroke-dashoffset:0}.printer .head{animation:none;transform:translateX(960px)}}
+.printer{display:block;width:100%;max-width:900px;height:auto;margin-top:2rem;overflow:visible}
+.printer .frame{fill:var(--mute);opacity:.35}.printer .col{fill:var(--mute);opacity:.45}
+.printer .bed{fill:var(--fg)}.printer .bedc{fill:var(--mute);opacity:.6}.printer .pei{fill:var(--mute);opacity:.55}
+.printer .rpost{fill:#9aa1a8}.printer .rplate{fill:#b9bfc5;stroke:#8a9097;stroke-width:.8}.printer .notch{fill:var(--fg);opacity:.45}
+.printer .rod{fill:#2a2d31}.printer .blk{fill:var(--mute)}
+.printer .tube{fill:none;stroke:#c9d2da;stroke-width:5;stroke-linecap:round;opacity:.85}
+.printer .filin{fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linecap:round}
+.printer .cable{fill:none;stroke:#2a2d31;stroke-width:3.2;stroke-linecap:round}
+.printer .carr{fill:#4a5057}.printer .bolt{fill:#9aa1a8}
+.printer .housing{fill:url(#hsg)}.printer .face{fill:#fff;opacity:.05}.printer .shine{stroke:#fff;stroke-opacity:.25;stroke-width:1.2;stroke-linecap:round}
+.printer .grill{fill:#15171a}.printer .ring{fill:none;stroke:#5a6067;stroke-width:1.1}.printer .spokes{stroke:#5a6067;stroke-width:1.1}.printer .hub{fill:#9aa1a8}
+.printer .logo{font:700 7px/1 var(--hf);fill:#cfd5db;letter-spacing:.06em}
+.printer .led{fill:var(--acc)}.printer .lever{fill:#5a6067}.printer .duct{fill:#24272b}
+.printer .dock{fill:#101214}.printer .coil{stroke:#ff7a3d;stroke-width:1.2;opacity:0}.printer .latch{fill:#7d848c}
+.printer #tipglow{opacity:0}
+.printer .layer{rx:1.5}
 h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:1.5rem;font-weight:800}
 .block{padding:3rem 0;border-top:1px solid var(--line)}
 /* Galerie */
@@ -221,39 +207,55 @@ footer a{margin-right:1rem}
       <p class="notice" role="status"><strong>Diese Seite ist noch im Aufbau.</strong> Shop und Bestellungen folgen in Kürze, bitte gedulde dich noch etwas. Anfragen kannst du mir aber schon jetzt schicken.</p>
       <p>Fertige 3D-Drucke zum Mitnehmen und individuelle Lösungen nach deinem Maß. Jedes Teil wird Schicht für Schicht bei mir gedruckt.</p>
       <a class="btn" href="#shop">Zum Shop</a>
-      <svg class="printer" viewBox="0 0 1000 160" aria-hidden="true">
-        <rect class="rail" x="0" y="6" width="1000" height="12"/>
-        <line class="groove" x1="0" y1="9.5" x2="1000" y2="9.5"/><line class="groove" x1="0" y1="14.5" x2="1000" y2="14.5"/>
-        <g class="holes"><circle cx="20" cy="12" r="2"/><circle cx="80" cy="12" r="2"/><circle cx="140" cy="12" r="2"/><circle cx="200" cy="12" r="2"/><circle cx="260" cy="12" r="2"/><circle cx="320" cy="12" r="2"/><circle cx="380" cy="12" r="2"/><circle cx="440" cy="12" r="2"/><circle cx="500" cy="12" r="2"/><circle cx="560" cy="12" r="2"/><circle cx="620" cy="12" r="2"/><circle cx="680" cy="12" r="2"/><circle cx="740" cy="12" r="2"/><circle cx="800" cy="12" r="2"/><circle cx="860" cy="12" r="2"/><circle cx="920" cy="12" r="2"/><circle cx="980" cy="12" r="2"/></g>
-        <rect class="bed" x="20" y="138" width="960" height="8" rx="2"/>
-        <line class="pline" x1="40" y1="132" x2="960" y2="132"/>
-        <g class="head">
-          <path class="wire" d="M11 90 C 34 88, 34 52, 22 24"/>
-          <path class="wire w2" d="M11 95 C 40 94, 40 56, 26 24"/>
-          <rect class="body" x="-30" y="0" width="60" height="24" rx="3"/>
-          <rect class="cap" x="-30" y="2" width="6" height="20" rx="2"/><rect class="cap" x="24" y="2" width="6" height="20" rx="2"/>
-          <circle class="bolt" cx="-11" cy="12" r="2.8"/><circle class="bolt" cx="11" cy="12" r="2.8"/>
-          <circle class="led" cx="0" cy="19" r="2"/>
-          <rect class="cap" x="-5" y="24" width="10" height="6" rx="1"/>
-          <line class="fil" x1="0" y1="30" x2="0" y2="44"/>
-          <rect class="core" x="-4" y="42" width="8" height="32"/>
-          <rect class="body" x="-14" y="42" width="28" height="3.5"/><rect class="body" x="-14" y="49" width="28" height="3.5"/>
-          <rect class="body" x="-14" y="56" width="28" height="3.5"/><rect class="body" x="-14" y="63" width="28" height="3.5"/>
-          <rect class="body" x="-14" y="70" width="28" height="3.5"/>
-          <rect class="duct" x="-34" y="36" width="17" height="40" rx="3"/>
-          <circle class="fanring" cx="-25.5" cy="56" r="7"/>
-          <line class="blade" x1="-25.5" y1="50" x2="-25.5" y2="62"/><line class="blade" x1="-31.5" y1="56" x2="-19.5" y2="56"/>
-          <line class="blade" x1="-29.7" y1="51.8" x2="-21.3" y2="60.2"/><line class="blade" x1="-21.3" y1="51.8" x2="-29.7" y2="60.2"/>
-          <circle class="hub" cx="-25.5" cy="56" r="1.8"/>
-          <polygon class="duct" points="-34,76 -17,72 -6,106 -20,108"/>
-          <rect class="neck" x="-4" y="74" width="8" height="6"/>
-          <rect class="heater" x="-11" y="80" width="22" height="24" rx="3"/>
-          <circle class="cart" cx="0" cy="92" r="3.2"/>
-          <rect class="duct" x="14" y="58" width="14" height="4"/>
-          <rect class="probe" x="19" y="62" width="8" height="24" rx="2"/>
-          <line class="pin" x1="23" y1="86" x2="23" y2="112"/>
-          <polygon class="nozzle" points="-7,104 7,104 7,110 -7,110"/>
-          <polygon class="nozzle" points="-6,110 6,110 2.5,128 -2.5,128"/>
+      <svg class="printer" id="printer" viewBox="0 0 760 240" aria-hidden="true">
+        <defs>
+          <pattern id="pei" width="6" height="4" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".7" class="pei"/><circle cx="4.5" cy="3" r=".6" class="pei"/></pattern>
+          <linearGradient id="hsg" x1="0" x2="1"><stop offset="0" stop-color="#2b2f34"/><stop offset=".45" stop-color="#3a3f45"/><stop offset="1" stop-color="#1c1f22"/></linearGradient>
+          <linearGradient id="alu" x1="0" x2="1"><stop offset="0" stop-color="#8e959d"/><stop offset=".4" stop-color="#dfe3e7"/><stop offset="1" stop-color="#7d848c"/></linearGradient>
+          <linearGradient id="brass" x1="0" x2="1"><stop offset="0" stop-color="#a9772a"/><stop offset=".45" stop-color="#f0c56a"/><stop offset="1" stop-color="#9a6a22"/></linearGradient>
+          <radialGradient id="glow"><stop offset="0" stop-color="#ffb347" stop-opacity=".95"/><stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/></radialGradient>
+        </defs>
+        <!-- Rahmen -->
+        <rect class="frame" x="0" y="224" width="760" height="10" rx="3"/>
+        <rect class="col" x="5" y="6" width="9" height="218" rx="2"/><rect class="col" x="746" y="6" width="9" height="218" rx="2"/>
+        <!-- Druckbett -->
+        <rect class="bedc" x="20" y="219" width="498" height="5"/>
+        <rect class="bed" x="24" y="212" width="490" height="8" rx="2"/>
+        <rect x="24" y="212" width="490" height="8" rx="2" fill="url(#pei)"/>
+        <g id="layers"></g>
+        <!-- Hotend-Magazin (rechts) -->
+        <g class="rack">
+          <rect class="rpost" x="552" y="168" width="6" height="56"/><rect class="rpost" x="730" y="168" width="6" height="56"/>
+          <rect class="rplate" x="546" y="162" width="196" height="7" rx="2"/>
+          <g id="slots"></g>
+        </g>
+        <g id="hotends"></g>
+        <!-- Portal + Druckkopf -->
+        <g id="gantry">
+          <rect class="rod" x="10" y="-15" width="740" height="4" rx="2"/><rect class="rod" x="10" y="-7" width="740" height="4" rx="2"/>
+          <rect class="blk" x="2" y="-19" width="18" height="20" rx="3"/><rect class="blk" x="740" y="-19" width="18" height="20" rx="3"/>
+        </g>
+        <g id="head">
+          <path class="tube" d="M4 -18 C 4 -60, 70 -46, 120 -78"/>
+          <path class="filin" id="filin" d="M4 -18 C 4 -60, 70 -46, 120 -78"/>
+          <path class="cable" d="M-6 -18 C -6 -66, 60 -54, 112 -86"/>
+          <rect class="carr" x="-40" y="-20" width="80" height="22" rx="4"/>
+          <circle class="bolt" cx="-30" cy="-9" r="2.4"/><circle class="bolt" cx="30" cy="-9" r="2.4"/>
+          <path class="housing" d="M-34 7 Q-34 0 -27 0 H27 Q34 0 34 7 V56 L27 70 H-27 L-34 56 Z"/>
+          <path class="face" d="M-29 9 Q-29 5 -25 5 H25 Q29 5 29 9 V53 L23 64 H-23 L-29 53 Z"/>
+          <path class="shine" d="M-26 3 H26"/>
+          <circle class="grill" cx="-11" cy="29" r="15"/>
+          <circle class="ring" cx="-11" cy="29" r="12"/><circle class="ring" cx="-11" cy="29" r="8.5"/><circle class="ring" cx="-11" cy="29" r="5"/>
+          <g class="spokes"><path d="M-11 14V44M-26 29H4M-21.6 18.4L-0.4 39.6M-0.4 18.4L-21.6 39.6"/></g>
+          <circle class="hub" cx="-11" cy="29" r="2.6"/>
+          <text class="logo" x="19" y="17" text-anchor="middle">N3XT</text>
+          <rect class="led" id="led" x="8" y="48" width="20" height="3" rx="1.5"/>
+          <rect class="lever" x="33" y="16" width="5" height="16" rx="2"/>
+          <path class="duct" d="M-34 50 L-27 70 L-15 82 L-19 86 L-31 76 L-39 56 Z"/>
+          <rect class="dock" x="-17" y="68" width="34" height="9" rx="2"/>
+          <path class="coil" id="coil" d="M-13 72H13M-13 75H13"/>
+          <g id="latch"><rect class="latch" x="15" y="66" width="5" height="16" rx="2"/></g>
+          <circle id="tipglow" cx="0" cy="116" r="9" fill="url(#glow)"/>
         </g>
       </svg>
     </div>
@@ -514,12 +516,106 @@ footer a{margin-right:1rem}
   window.addEventListener("hashchange",checkHash);checkHash();
 })();
 (function(){
+  /* 3D-Drucker mit Hotend-Wechsel (angelehnt an Hotend-Wechsler wie Vortek):
+     Kopf druckt eine Schicht, stellt das Hotend im Magazin ab, holt das nächste
+     (andere Farbe) und druckt weiter. Startet erst, wenn der Drucker im Bild ist. */
+  var svg=document.getElementById("printer");if(!svg)return;
+  var NS="http://www.w3.org/2000/svg";
+  var head=document.getElementById("head"),gantry=document.getElementById("gantry"),
+      latch=document.getElementById("latch"),coil=document.getElementById("coil"),
+      glow=document.getElementById("tipglow"),filin=document.getElementById("filin"),
+      led=document.getElementById("led"),gH=document.getElementById("hotends"),
+      gL=document.getElementById("layers"),gS=document.getElementById("slots");
+  var COL=["#2f4bff","#ff6a2a","#16a864","#f2b81c","#e23d4b"];
+  var SLOT=[570,608,646,684,722],RACK=158,TRAVEL=34,HE=116,BED=212,LH=8;
+  var LAY=[[150,390,0],[162,378,1],[174,366,2]];   /* x0,x1,Hotend */
+  function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
+  SLOT.forEach(function(x){el("rect",{class:"notch",x:x-10,y:162,width:20,height:2},gS)});
+  var hot=COL.map(function(c){
+    var g=el("g",{},gH);
+    el("rect",{x:-13,y:0,width:26,height:5,rx:1.5,fill:"url(#alu)",stroke:"#7d848c","stroke-width":.6},g);
+    el("rect",{x:-13,y:5,width:26,height:4,fill:c},g);
+    el("rect",{x:-10,y:9,width:20,height:16,fill:"url(#alu)"},g);
+    el("path",{d:"M-10 12.5H10M-10 16H10M-10 19.5H10M-10 23H10",stroke:"#7b828a","stroke-width":1},g);
+    el("rect",{x:-8,y:25,width:16,height:11,rx:2.5,fill:"#33383e"},g);
+    el("rect",{x:-8,y:25,width:16,height:2,fill:c,opacity:.8},g);
+    el("path",{d:"M-5 36H5V39H-5Z",fill:"url(#brass)"},g);
+    el("path",{d:"M-4 39H4L1.6 46H-1.6Z",fill:"url(#brass)"},g);
+    return g;
+  });
+  var lay=LAY.map(function(l){return el("rect",{class:"layer",x:l[0],y:BED-LH*(LAY.indexOf(l)+1),width:0,height:LH-.6,fill:COL[l[2]]},gL)});
+  var S,steps,cur,t0,raf=null,played=false;
+  function reset(){
+    S={x:60,gy:TRAVEL,car:0,home:[0,1,2,3,4],latch:0,heat:1,printing:0,L:[0,0,0],col:COL[0]};
+    /* home[i]=Slot des Hotends i (0 = im Kopf, Platz 0 im Magazin frei) */
+  }
+  function render(){
+    gantry.setAttribute("transform","translate(0 "+S.gy.toFixed(2)+")");
+    head.setAttribute("transform","translate("+S.x.toFixed(2)+" "+S.gy.toFixed(2)+")");
+    latch.setAttribute("transform","rotate("+(S.latch*-38).toFixed(1)+" 17.5 68)");
+    coil.style.opacity=S.car>=0?(0.25+0.6*S.heat).toFixed(2):0;
+    glow.style.opacity=S.printing?.9:0;
+    filin.style.stroke=S.col;led.style.fill=S.col;
+    hot.forEach(function(g,i){
+      var x,y;
+      if(i===S.car){x=S.x;y=S.gy+70}else{x=SLOT[S.home[i]];y=RACK}
+      g.setAttribute("transform","translate("+x.toFixed(2)+" "+y.toFixed(2)+")");
+    });
+    lay.forEach(function(r,i){var l=LAY[i],w=(l[1]-l[0])*S.L[i];
+      if(i===1){r.setAttribute("x",(l[1]-w).toFixed(2))}r.setAttribute("width",w.toFixed(2))});
+  }
+  function ease(p){return p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2}
+  function mv(d,x,gy){return{d:d,init:function(){this.a=[S.x,S.gy]},f:function(p){var e=ease(p);if(x!=null)S.x=this.a[0]+(x-this.a[0])*e;if(gy!=null)S.gy=this.a[1]+(gy-this.a[1])*e}}}
+  function act(d,f){return{d:d,init:function(){},f:f}}
+  function pr(i){var l=LAY[i],rev=i%2===1;return{d:1.5,init:function(){S.printing=1},f:function(p){
+    var e=p<.06?p/.06*.03:p>.94?.97+(p-.94)/.06*.03:.03+(p-.06)/.88*.94;   /* fast konstante Druckgeschwindigkeit */
+    S.L[i]=e;S.x=rev?l[1]-(l[1]-l[0])*e:l[0]+(l[1]-l[0])*e;if(p>=1)S.printing=0}}}
+  function zl(i){return BED-LH*(i+1)-HE}
+  function swap(from,to,toX,toGy){
+    return [mv(.3,null,TRAVEL),mv(.75,SLOT[from],null),
+      mv(.3,null,RACK-70),act(.25,function(p){S.latch=p;if(p>=1){S.car=-1;S.home[from]=from}}),
+      mv(.3,null,TRAVEL),mv(.35,SLOT[to],null),mv(.3,null,RACK-70),
+      act(.25,function(p){if(S.car<0){S.car=to;S.col=COL[to];S.heat=0}S.latch=1-p}),
+      mv(.3,null,TRAVEL),
+      {d:.9,init:function(){this.a=[S.x,S.gy]},f:function(p){var e=ease(p);S.x=this.a[0]+(toX-this.a[0])*e;S.gy=this.a[1]+(toGy-this.a[1])*Math.max(0,(e-.6)/.4);S.heat=p}}];
+  }
+  function build(){
+    steps=[mv(.8,LAY[0][0],zl(0)),pr(0)]
+      .concat(swap(0,1,LAY[1][1],zl(1))).concat([pr(1)])
+      .concat(swap(1,2,LAY[2][0],zl(2))).concat([pr(2)])
+      .concat([mv(.35,null,TRAVEL),mv(.9,60,null)]);
+  }
+  function stop(){cancelAnimationFrame(raf);raf=null}
+  function frame(now){
+    var st=steps[cur];
+    if(t0===null){t0=now;st.init()}
+    var p=st.d?Math.min(1,(now-t0)/(st.d*1000)):1;
+    st.f(p);render();
+    if(p>=1){cur++;t0=null;if(cur>=steps.length){raf=null;return}}
+    raf=requestAnimationFrame(frame);
+  }
+  function play(){stop();reset();build();cur=0;t0=null;played=true;raf=requestAnimationFrame(frame)}
+  var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function finalState(){reset();S.L=[1,1,1];S.car=2;S.home[0]=0;S.home[1]=1;S.col=COL[2];render()}
+  reset();render();
+  if(reduce){finalState();return}
+  var visible=false;
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(en){
+      en.forEach(function(e){visible=e.isIntersecting&&e.intersectionRatio>=.6;if(visible&&!played)play()});
+    },{threshold:[0,.6,1]}).observe(svg);
+  }else play();
+  /* beim Wechsel der Ansicht zurücksetzen, damit es beim nächsten Sichtbarwerden neu startet */
+  window.printerView=function(on){if(!on){stop();played=false;reset();render()}};
+})();
+(function(){
   var views={coaster:"N3XT COASTER",print:"N3XT PRINT"};
   function show(v){
     if(!views[v])v="coaster";
     document.body.classList.toggle("print",v==="print");
     document.getElementById("brand").textContent=views[v];
     document.title=views[v];
+    if(window.printerView)window.printerView(v==="print");
     ["coaster","print"].forEach(function(k){
       document.getElementById(k).classList.toggle("on",k===v);
       document.getElementById("t-"+k).setAttribute("aria-selected",k===v);
