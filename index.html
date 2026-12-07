@@ -70,7 +70,7 @@ body.print .btn{color:#fff}
 .train{opacity:0;transition:opacity .7s ease}
 .train .cb{fill:var(--fg)}
 .train .cw{fill:var(--acc)}
-.printer{display:block;width:100%;max-width:640px;height:auto;margin-top:2rem;overflow:visible}
+.printer{display:block;width:100%;max-width:560px;height:auto;margin-top:2rem;overflow:visible}
 .printer .frame{fill:var(--mute);opacity:.35}.printer .col{fill:var(--mute);opacity:.45}
 .printer .bed{fill:var(--fg)}.printer .bedc{fill:var(--mute);opacity:.6}.printer .pei{fill:var(--mute);opacity:.55}
 .printer .rpost{fill:#9aa1a8}.printer .rplate{fill:#b9bfc5;stroke:#8a9097;stroke-width:.8}.printer .notch{fill:var(--fg);opacity:.45}
@@ -212,7 +212,7 @@ footer a{margin-right:1rem}
       <p class="notice" role="status"><strong>Diese Seite ist noch im Aufbau.</strong> Shop und Bestellungen folgen in Kürze, bitte gedulde dich noch etwas. Anfragen kannst du mir aber schon jetzt schicken.</p>
       <p>Fertige 3D-Drucke zum Mitnehmen und individuelle Lösungen nach deinem Maß. Jedes Teil wird Schicht für Schicht bei mir gedruckt.</p>
       <a class="btn" href="#shop">Zum Shop</a>
-      <svg class="printer" id="printer" viewBox="0 0 480 240" aria-hidden="true">
+      <svg class="printer" id="printer" viewBox="0 0 400 240" aria-hidden="true">
         <defs>
           <pattern id="pei" width="6" height="4" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".7" class="pei"/><circle cx="4.5" cy="3" r=".6" class="pei"/></pattern>
           <linearGradient id="hsg" x1="0" x2="1"><stop offset="0" stop-color="#2b2f34"/><stop offset=".45" stop-color="#3d4248"/><stop offset="1" stop-color="#1c1f22"/></linearGradient>
@@ -220,23 +220,23 @@ footer a{margin-right:1rem}
           <linearGradient id="brass" x1="0" x2="1"><stop offset="0" stop-color="#a9772a"/><stop offset=".45" stop-color="#f0c56a"/><stop offset="1" stop-color="#9a6a22"/></linearGradient>
           <radialGradient id="glow"><stop offset="0" stop-color="#ffb347" stop-opacity=".95"/><stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/></radialGradient>
         </defs>
-        <rect class="frame" x="0" y="224" width="480" height="10" rx="3"/>
-        <rect class="col" x="5" y="0" width="9" height="224" rx="2"/><rect class="col" x="466" y="0" width="9" height="224" rx="2"/>
-        <rect class="top" x="0" y="0" width="480" height="7" rx="2"/>
-        <rect class="bedc" x="20" y="219" width="440" height="5"/>
-        <rect class="bed" x="24" y="212" width="432" height="8" rx="2"/>
-        <rect x="24" y="212" width="432" height="8" rx="2" fill="url(#pei)"/>
+        <rect class="frame" x="0" y="224" width="400" height="10" rx="3"/>
+        <rect class="col" x="5" y="0" width="9" height="224" rx="2"/><rect class="col" x="386" y="0" width="9" height="224" rx="2"/>
+        <rect class="top" x="0" y="0" width="400" height="7" rx="2"/>
+        <rect class="bedc" x="20" y="219" width="360" height="5"/>
+        <rect class="bed" x="24" y="212" width="352" height="8" rx="2"/>
+        <rect x="24" y="212" width="352" height="8" rx="2" fill="url(#pei)"/>
         <g id="layers"></g>
         <g id="gantry">
-          <rect class="rod" x="10" y="-13" width="460" height="4" rx="2"/><rect class="rod" x="10" y="-5" width="460" height="4" rx="2"/>
-          <rect class="blk" x="2" y="-17" width="18" height="20" rx="3"/><rect class="blk" x="460" y="-17" width="18" height="20" rx="3"/>
+          <rect class="rod" x="10" y="-13" width="380" height="4" rx="2"/><rect class="rod" x="10" y="-5" width="380" height="4" rx="2"/>
+          <rect class="blk" x="2" y="-17" width="18" height="20" rx="3"/><rect class="blk" x="380" y="-17" width="18" height="20" rx="3"/>
         </g>
         <g id="carrB">
           <rect class="carr" x="-21" y="-17" width="42" height="18" rx="4"/>
           <circle class="bolt" cx="-14" cy="-8" r="2.2"/><circle class="bolt" cx="14" cy="-8" r="2.2"/>
           <rect class="back" x="-17" y="0" width="34" height="58" rx="4"/>
         </g>
-        <g id="docks"><rect class="drail" x="114" y="12" width="252" height="7" rx="2"/></g>
+        <g id="docks"><rect class="drail" x="74" y="12" width="252" height="7" rx="2"/></g>
         <g id="tubes"></g>
         <g id="tools"></g>
         <g id="carrF">
@@ -519,9 +519,9 @@ footer a{margin-right:1rem}
   var gantry=$("gantry"),cB=$("carrB"),cF=$("carrF"),latch=$("latch"),glow=$("tipglow"),led=$("led"),
       gT=$("tools"),gU=$("tubes"),gD=$("docks"),gL=$("layers");
   var COL=["#2f4bff","#ff6a2a","#16a864","#f2b81c","#e23d4b","#e9ecef","#2a2d31"];
-  var SLOT=[],i;for(i=0;i<7;i++)SLOT.push(138+i*34);
+  var SLOT=[],i;for(i=0;i<7;i++)SLOT.push(98+i*34);
   var DOCK=20,TL=80,BED=212,LH=9;
-  var LAY=[[150,330],[160,320],[170,310],[180,300]];   /* Schicht i mit Werkzeug i */
+  var LAY=[[110,290],[120,280],[130,270],[140,260]];   /* Schicht i mit Werkzeug i */
   function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
   SLOT.forEach(function(x,n){
     el("rect",{class:"dock",x:x-12,y:16,width:24,height:30,rx:4},gD);
@@ -550,7 +550,7 @@ footer a{margin-right:1rem}
   });
   var lay=LAY.map(function(l,n){return el("rect",{class:"layer",x:l[0],y:BED-LH*(n+1),width:0,height:LH-.6,fill:COL[n]},gL)});
   var S,steps,cur,t0,raf=null,played=false;
-  function reset(){S={x:80,y:BED-LH-TL-30,car:0,latch:0,printing:0,L:[0,0,0,0]}}
+  function reset(){S={x:52,y:BED-LH-TL-30,car:0,latch:0,printing:0,L:[0,0,0,0]}}
   function render(){
     var tr="translate("+S.x.toFixed(2)+" "+S.y.toFixed(2)+")";
     gantry.setAttribute("transform","translate(0 "+S.y.toFixed(2)+")");
@@ -583,7 +583,7 @@ footer a{margin-right:1rem}
   function build(){
     steps=[mv(.3,LAY[0][0],zl(0)),pr(0)];
     for(var n=1;n<LAY.length;n++)steps=steps.concat(swap(n-1,n)).concat([pr(n)]);
-    steps.push(mv(.4,80,zl(3)-30));
+    steps.push(mv(.4,52,zl(3)-30));
   }
   function stop(){cancelAnimationFrame(raf);raf=null}
   function frame(now){
@@ -594,7 +594,7 @@ footer a{margin-right:1rem}
   }
   function play(){stop();reset();build();cur=0;t0=null;played=true;raf=requestAnimationFrame(frame)}
   reset();render();
-  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){S.L=[1,1,1,1];S.car=3;S.x=80;S.y=zl(3)-30;render();return}
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){S.L=[1,1,1,1];S.car=3;S.x=52;S.y=zl(3)-30;render();return}
   if("IntersectionObserver" in window){
     new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting&&e.intersectionRatio>=.6&&!played)play()})},{threshold:[0,.6,1]}).observe(svg);
   }else play();
